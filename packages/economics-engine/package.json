@@ -1,0 +1,20 @@
+{
+  "name": "@enerwise/economics-engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@enerwise/contracts": "workspace:*"
+  },
+  "devDependencies": {
+    "@enerwise/config": "workspace:*"
+  }
+}

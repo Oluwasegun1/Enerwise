@@ -1,0 +1,30 @@
+{
+  "name": "enerwise-monorepo",
+  "private": true,
+  "packageManager": "pnpm@12.3.4",
+  "scripts": {
+    "dev": "node init && pnpm --filter @enerwise/web dev",
+    "up": "docker compose up -d && pnpm db:migrate && pnpm db:seed && pnpm dev",
+    "db:generate": "pnpm --filter @enerwise/web db:generate",
+    "db:migrate": "pnpm --filter @enerwise/web db:migrate",
+    "db:seed": "pnpm --filter @enerwise/web db:seed",
+    "build": "node init && pnpm -r --if-present build",
+    "lint": "pnpm -r --if-present lint",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "test:integration": "pnpm --filter @enerwise/web test:integration",
+    "test:e2e": "pnpm --filter @enerwise/web test:e2e",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@enerwise/config": "workspace:*",
+    "@eslint/js": "^9.25.0",
+    "@types/node": "^22.15.0",
+    "eslint": "^9.25.0",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.31.0",
+    "vitest": "^3.1.2"
+  }
+}

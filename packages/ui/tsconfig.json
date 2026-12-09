@@ -1,0 +1,4 @@
+{
+  "extends": "@enerwise/config/tsconfig/react-library",
+  "include": ["src"]
+}

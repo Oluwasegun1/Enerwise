@@ -1,0 +1,101 @@
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --font-sans:
+    var(--font-ibm-plex-sans, 'IBM Plex Sans'), system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-mono:
+    var(--font-ibm-plex-mono, 'IBM Plex Mono'), ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+
+  /* Core palette */
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-2: #ebf0f7;
+  --line: #d5dde8;
+  --ink: #0e1b2e;
+  --ink-2: #465770;
+  --primary: #1f5fd1;
+  --primary-ink: #ffffff;
+  --primary-soft: #dce8fb;
+
+  /* Status palette */
+  --ok: #17744b;
+  --ok-soft: #dff3e8;
+  --warn: #8a5000;
+  --warn-soft: #ffefd2;
+  --crit: #b42318;
+  --crit-soft: #fce6e3;
+
+  /* Brand hero */
+  --hero-bg: #0b2545;
+  --hero-ink: #eaf1fb;
+  --hero-ink-2: #a9bcd8;
+  --hero-line: color-mix(in srgb, var(--hero-ink) 35%, transparent);
+  --hero-surface: color-mix(in srgb, var(--hero-ink) 8%, transparent);
+  --focus: #1f5fd1;
+
+  /* Radius */
+  --r-sm: 4px;
+  --r-md: 8px;
+
+  /* shadcn/ui compatible mappings */
+  --background: var(--bg);
+  --foreground: var(--ink);
+  --card: var(--surface);
+  --card-foreground: var(--ink);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--ink-2);
+  --border: var(--line);
+  --ring: var(--focus);
+  --destructive: var(--crit);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #0a1220;
+    --surface: #111c30;
+    --surface-2: #18263e;
+    --line: #27384f;
+    --ink: #e6ecf5;
+    --ink-2: #9fb0c8;
+    --primary: #6aa2ff;
+    --primary-ink: #08142b;
+    --primary-soft: #1a2f55;
+    --ok: #4cc38a;
+    --ok-soft: #12332a;
+    --warn: #f2b04a;
+    --warn-soft: #3a2a0e;
+    --crit: #ff8a7a;
+    --crit-soft: #3d1a17;
+    --hero-bg: #0f2140;
+    --hero-ink: #eaf1fb;
+    --hero-ink-2: #9fb4d4;
+    --focus: #6aa2ff;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0a1220;
+  --surface: #111c30;
+  --surface-2: #18263e;
+  --line: #27384f;
+  --ink: #e6ecf5;
+  --ink-2: #9fb0c8;
+  --primary: #6aa2ff;
+  --primary-ink: #08142b;
+  --primary-soft: #1a2f55;
+  --ok: #4cc38a;
+  --ok-soft: #12332a;
+  --warn: #f2b04a;
+  --warn-soft: #3a2a0e;
+  --crit: #ff8a7a;
+  --crit-soft: #3d1a17;
+  --hero-bg: #0f2140;
+  --hero-ink: #eaf1fb;
+  --hero-ink-2: #9fb4d4;
+  --focus: #6aa2ff;
+}

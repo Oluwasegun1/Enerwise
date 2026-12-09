@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: enerwise
+          POSTGRES_PASSWORD: enerwise
+          POSTGRES_DB: enerwise
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U enerwise -d enerwise"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.3.4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Database integration tests
+        env:
+          DATABASE_URL: postgresql://enerwise:enerwise@localhost:5432/enerwise
+          AUTH_SECRET: ci-test-auth-secret-enerwise-2026
+        run: pnpm test:integration
+
+      - name: Build
+        run: pnpm build
